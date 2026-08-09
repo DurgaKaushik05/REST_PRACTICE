@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Blogs</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Blogging Page</h1>
+    <% for(blog of blogs) { %>
+        <div class="blog">
+            <h3 class="user"> @<%= blog.username %></h3>
+            <h3 class="comment"> <%= blog.comments %></h3>
+            <br>
+            <a href="http://localhost:8080/blogs/<%=blog.id%>">See in Detail</a>
+            <a href="http://localhost:8080/blogs/<%=blog.id%>/edit">Edit Blog</a>
+            <br> 
+            <br>
+            <form method="post" action="/blogs/<%=blog.id%>?_method=DELETE">
+                <button>Delete Blog</button>
+            </form>
+        </div>
+    <%}%>
+
+    <br>
+    <a href="http://localhost:8080/blogs/new">Create New Blog</a>
+</body>
+</html>

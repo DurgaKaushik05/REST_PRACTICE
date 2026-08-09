@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Blog</title>
+</head>
+<body>
+    <h2>Edit your blog</h2>
+    <p>Blog id : <%= blog.id %></p>
+    <p>Blog username : @<%= blog.username %></p>
+    <form method="post" action="/blogs/<%=blog.id%>?_method=PATCH">
+        <textarea rows="10" cols="35" name="comments"><%= blog.comments %></textarea>
+        <button>Submit Blog</button>
+    </form>
+</body>
+</html>
